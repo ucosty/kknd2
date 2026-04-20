@@ -8,11 +8,7 @@ retail kknd2.exe source, re-written as C++, and is injected back into the game r
 
 ## Running the game
 
-This project builds a DSOUND.dll file which can be placed in the game directory. This hijacks the game on launch, whic
-allows game functions to be patched. To execute this through Wine, you'll need to pass in some additional options to allow
-the DLL to be overridden:
-```shell
-WINEDLLOVERRIDES=dsound=n,b wine KKND2.exe
-```
+This project builds a DSOUND.dll file which can be placed in the game directory. This hijacks the game on launch, which
+allows game functions to be patched.
 
 If all goes well, the game should just run. Debug logs will be output to `game_log.txt` automatically.

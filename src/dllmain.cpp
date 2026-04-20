@@ -82,11 +82,15 @@ bool __stdcall DllMain(HANDLE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
 typedef HRESULT (__stdcall *DirectSoundCreateFunc)(GUID FAR *, void *, IUnknown FAR *);
 
 EXPORT HRESULT __stdcall DirectSoundCreate(GUID FAR *lpGUID, void *lpDD, IUnknown FAR *pUnkOuter) {
+    char systemPath[MAX_PATH];
+    GetSystemDirectoryA(systemPath, MAX_PATH);
+    strcat(systemPath, "\\dsound.dll");
+
     static HMODULE dll = nullptr;
     Logger::Log(LogLevel::Info, "DirectSoundCreate called DirectSoundCreate({:p}, {:p}, {:p})", static_cast<void *>(lpGUID),  lpDD,  static_cast<void *>(pUnkOuter));
 
     if (dll == nullptr) {
-        dll = LoadLibraryA(R"(c:\windows\system32\dsound.dll)");
+        dll = LoadLibraryA(systemPath);
         if (dll == nullptr) {
             Logger::Log(LogLevel::Error, "Could not load dsound.dll");
             return 0;

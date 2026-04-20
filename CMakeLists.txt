@@ -15,6 +15,7 @@ set(SOURCES
         src/logger.cpp
         src/exports.def
         src/unsorted.h
+        src/version.rc
 )
 
 # Create the DLL
